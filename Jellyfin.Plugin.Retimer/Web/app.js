@@ -1351,10 +1351,10 @@
                     check('RemoveSongs', 'Remove songs', 'Opening and ending lyrics and other sung lines.', s.RemoveSongs),
                     check('RemoveSignsAndCredits', 'Remove signs and credits', 'Text that is shown on screen and staff credits, which nobody speaks.', s.RemoveSignsAndCredits),
                     check('RemoveSymbols', 'Remove music notes and other symbols', 'The words of the line stay.', s.RemoveSymbols),
-                    check('RemoveStyling', 'Remove styling', 'Colours, fonts and positions go, the words stay.', s.RemoveStyling),
+                    check('RemoveStyling', 'Remove styling', 'Colours, fonts and positions go, the words stay. The subtitle is saved as SRT unless you choose ASS below.', s.RemoveStyling),
                     field('Save the subtitle as', select('OutputFormat', [
                         { value: 'same', text: 'The format of the downloaded file' }, { value: 'srt', text: 'SRT' }, { value: 'ass', text: 'ASS' }
-                    ], s.OutputFormat))),
+                    ], s.OutputFormat), 'ASS keeps colours and positions. Jellyfin\'s web player shows Japanese in an ASS file as empty boxes until the server is given a Japanese font (Dashboard, Playback, Transcoding, “Enable fallback fonts”). SRT shows everywhere.')),
 
                 h('section', { class: 'panel' },
                     h('h2', { text: 'AI model' }),

@@ -120,6 +120,25 @@ public sealed class JobRunnerTests : IDisposable
         Assert.Equal(JobState.Saved, job.State);
     }
 
+    [Theory]
+    [InlineData(true, "same", "srt")]
+    [InlineData(true, "ass", "ass")]
+    [InlineData(false, "same", null)]
+    [InlineData(false, "srt", "srt")]
+    public async Task A_subtitle_without_styling_is_saved_as_SRT_unless_ASS_is_chosen(bool removeStyling, string outputFormat, string? expected)
+    {
+        var videos = _w.FateZero();
+        _w.RetimerOn();
+        _w.Settings.Current.RemoveStyling = removeStyling;
+        _w.Settings.Current.OutputFormat = outputFormat;
+        _w.Library.Tracks = [Subtitles.Track("en")];
+
+        await _w.RunAsync(_w.JobFor(videos[0]), Token);
+
+        Assert.Equal(expected, Assert.Single(_w.Retimer.Submissions).Options["output_format"]?.ToString());
+        Assert.Equal(expected ?? "srt", Assert.Single(_w.Library.Saved).Format);
+    }
+
     [Fact]
     public async Task Tracks_in_other_languages_and_captions_wait_while_a_plain_English_track_is_there()
     {

@@ -3,6 +3,14 @@
 Each section is the changelog Jellyfin shows for that version: `dev/package.sh --publish`
 copies it into the repository manifest.
 
+## 0.6.2.0
+
+Subtitles without styling show in every player.
+
+- With "Remove styling" on, a retimed subtitle is saved as SRT unless you choose ASS. Such a subtitle used to stay an ASS file, and Jellyfin's web player shows Japanese in an ASS file as empty boxes when the server has no Japanese font.
+- Together with the current Retimer API, TV captions from Jimaku come out right without their styling: the rows of a caption are in order, and the small readings above words are left out. Before, they stood in the bottom left corner in the wrong order. Update Retimer API for this, then remove such a subtitle and get it again.
+- The settings say what ASS needs to show Japanese in the web player.
+
 ## 0.6.1.0
 
 Seasons that a source splits into parts are found.

@@ -232,6 +232,13 @@ can still recover the keys, as can whoever administers the machine. Copying the 
 another server without that secret loses the keys: enter them again there. The plugin's endpoints
 never return a key: the settings say only whether one is stored.
 
+## Japanese subtitles that show as empty boxes
+
+Jellyfin's web player draws ASS subtitles only in fonts it is given, and it has none for Japanese.
+Give the server one under Dashboard > Playback > Transcoding > "Enable fallback fonts", or save
+subtitles as SRT, which the browser shows in its own fonts. With "Remove styling" on, the plugin
+saves SRT unless you choose ASS.
+
 ## Not in this version
 
 - More sources. SubDL was looked at and left out, because its API could not be verified.

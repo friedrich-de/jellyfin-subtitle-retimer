@@ -796,7 +796,7 @@ internal sealed class JobRunner
         try
         {
             var result = await _retimer.GetResultAsync(first.Id, cancellationToken).ConfigureAwait(false);
-            var format = configuration.OutputFormat is "srt" or "ass" ? "." + configuration.OutputFormat : Path.GetExtension(targetName).ToLowerInvariant();
+            var format = FormatToAskFor(configuration) is { } named ? "." + named : Path.GetExtension(targetName).ToLowerInvariant();
             return new RetimeOutcome(RetimeKind.Retimed, result, format, outcome.Detail);
         }
         finally
@@ -804,6 +804,16 @@ internal sealed class JobRunner
             await _retimer.DeleteJobAsync(first.Id, CancellationToken.None).ConfigureAwait(false);
         }
     }
+
+    /// <summary>
+    /// The format a retimed subtitle is saved in, or null for the format of the downloaded file.
+    /// Without styling an ASS file has nothing an SRT file lacks, and Jellyfin's web player draws ASS
+    /// only in fonts it has: Japanese comes out as empty boxes. It shows SRT in the browser's fonts.
+    /// </summary>
+    private static string? FormatToAskFor(PluginConfiguration configuration)
+        => configuration.OutputFormat is "srt" or "ass" ? configuration.OutputFormat
+            : configuration.RemoveStyling ? "srt"
+            : null;
 
     private async Task<RetimerJob> SubmitAsync(
         Job job,
@@ -833,9 +843,9 @@ internal sealed class JobRunner
             options["remove_signs_and_credits"] = true;
         }
 
-        if (configuration.OutputFormat is "srt" or "ass")
+        if (FormatToAskFor(configuration) is { } format)
         {
-            options["output_format"] = configuration.OutputFormat;
+            options["output_format"] = format;
         }
 
         if (audioPath is not null)
